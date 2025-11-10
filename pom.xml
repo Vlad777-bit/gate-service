@@ -146,6 +146,11 @@
                                 <dateLibrary>java8</dateLibrary>
                                 <useTags>true</useTags>
                                 <library>spring-boot</library>
+                                <!-- disable openapi test -->
+                                <globalProperties>
+                                    <apiTests>false</apiTests>
+                                    <modelTests>false</modelTests>
+                                </globalProperties>
                                 <generateSpringApplication>false</generateSpringApplication>
                             </configOptions>
                         </configuration>
@@ -161,6 +166,11 @@
                             <output>${project.build.directory}/generated-sources/openapi-feign</output>
                             <apiPackage>ru.nozhkin.gate.client.api</apiPackage>
                             <modelPackage>ru.nozhkin.gate.client.model</modelPackage>
+                            <!-- disable openapi test -->
+                            <globalProperties>
+                                <apiTests>false</apiTests>
+                                <modelTests>false</modelTests>
+                            </globalProperties>
                             <configOptions>
                                 <library>feign</library>
                                 <interfaceOnly>true</interfaceOnly>
