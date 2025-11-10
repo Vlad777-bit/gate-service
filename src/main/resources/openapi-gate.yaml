@@ -31,6 +31,31 @@ paths:
               schema:
                 $ref: '#/components/schemas/StudentGateResponse'
 
+  /api/students/{id}:
+    get:
+      summary: Проксировать получение студента во внутренний сервис
+      description: Принимает информацию о студенте по идентификатору и перенаправляет его в DATA SERVICE.
+      operationId: getStudentById
+      tags:
+        - studentGate
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Идентификатор студента
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Студент найден (ответ от DATA SERVICE)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentGateResponse'
+        '404':
+          description: Студент не найден (ответ от DATA SERVICE)
+
 components:
   schemas:
     StudentGateCreateRequest:
